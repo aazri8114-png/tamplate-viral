@@ -1,9 +1,17 @@
-# Template Preset (localhost)
+# Template Preset
 
-Termux:
+## Tes di Termux (localhost)
     pkg install nodejs
-    unzip template-preset.zip && cd template-preset
-    ADMIN_PASS=passwordmu node server.js
+    cd template-preset
+    OWNER_USER=usernamemu OWNER_PASS=passwordmu node server/server.js
+Buka http://localhost:3000 lalu login owner. Jangan taruh password owner di file/repo.
 
-Buka http://localhost:3000  | Admin: http://localhost:3000/admin
-(password default: admin). Data tersimpan di data.json, thumbnail di public/thumbs.
+## Build APK lewat GitHub
+1. Buat repo GitHub (PRIVATE), push semua isi folder ini.
+2. Tab Actions > Build APK > tunggu selesai > unduh artifact TemplatePreset-apk.
+3. Sebelum push, isi `www/config.js` -> API dengan alamat server publik (https). APK tidak bisa memakai server Termux orang lain.
+
+## Login Google (opsional, perlu setup)
+- Google Cloud Console: buat OAuth Client ID tipe Web dan tipe Android (package com.azri.templatepreset + SHA-1 keystore).
+- Isi Web Client ID di `capacitor.config.json` (serverClientId) dan jalankan server dengan `GOOGLE_CLIENT_ID=<web client id>`.
+- Tanpa ini, login key dan owner tetap jalan.

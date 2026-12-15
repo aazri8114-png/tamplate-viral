@@ -1,0 +1,3 @@
+{"appId":"com.azri.templatepreset","appName":"Template Preset","webDir":"www",
+"server":{"androidScheme":"https","cleartext":true},"android":{"allowMixedContent":true},
+"plugins":{"GoogleAuth":{"scopes":["profile","email"],"serverClientId":"ISI_WEB_CLIENT_ID.apps.googleusercontent.com","forceCodeForRefreshToken":false}}}

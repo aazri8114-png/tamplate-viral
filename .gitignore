@@ -1,0 +1,5 @@
+node_modules
+android
+server/data.json
+server/secret.txt
+server/thumbs

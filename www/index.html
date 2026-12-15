@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Template Preset</title><link rel="stylesheet" href="style.css"><script src="config.js"></script></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="set" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="del" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+</defs></svg>
+<header id="hd"></header><main id="app"></main>
+<script>
+const C=window.CFG,$=s=>document.querySelector(s),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=n=>`<svg class="i"><use href="#${n}"/></svg>`,TN={am:'Alight Motion',capcut:'CapCut'};
+const WA=`https://wa.me/${C.WA}?text=${encodeURIComponent('Halo, saya mau beli key premium Template Preset')}`;
+let me=null,all=[],tab='all';
+async function api(p,m='GET',b){const h={'content-type':'application/json'};if(localStorage.tk)h.authorization='Bearer '+localStorage.tk;
+ const r=await fetch(C.API+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch{}
+ if(!r.ok)throw Object.assign(new Error(j.error||'Gagal terhubung ke server.'),{status:r.status});return j}
+function modal(h){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md">${h}</div>`;
+ o.onclick=e=>{if(e.target===o||e.target.closest('[data-x]'))o.remove()};document.body.appendChild(o)}
+function promo(limit){modal(`<h2>${ico('crown')}${limit?'Jatah harian habis':'Join premium yuu'}</h2>
+ <p>${limit?'Kamu sudah memakai 10 preset hari ini. Jatah reset otomatis besok.':'Join di Pengaturan sekarang juga.'}</p>
+ <ul><li>${ico('ok')}Pakai preset sepuasnya, tanpa batas harian</li><li>${ico('ok')}Akses semua preset</li></ul>
+ <a class="btn gold" href="#/set" data-x>Buka Pengaturan</a><button class="btn o" data-x>Nanti</button>`)}
+function head(){const q=me.role==='free'?`<span class="chip">Sisa ${me.left}/${me.limit}</span>`:`<span class="chip gold">${me.role==='owner'?'Owner':'Premium'}</span>`;
+ $('#hd').innerHTML=`<div class="w bar"><a class="logo" href="#/">${ico('film')}Template Preset</a><div class="sp"></div>${q}<a class="ib" href="#/set" aria-label="Pengaturan">${ico('set')}</a></div>`}
+function loginView(){me=null;$('#hd').innerHTML='';
+ $('#app').innerHTML=`<div class="lg"><div class="lo">${ico('film')}</div><h1>Template Preset</h1><p class="mu">Preset Alight Motion dan CapCut dari kreator TikTok.</p>
+ <button class="btn full" id="gb">${ico('user')}Masuk dengan Google</button><span class="mu sm">Akun gratis: 10 preset per hari.</span><div class="dv">atau</div>
+ <input class="f" id="kk" placeholder="Masukkan key premium" style="margin:0"><button class="btn gold full" id="kb">${ico('key')}Masuk dengan key</button>
+ <a class="lnk" href="${WA}" target="_blank" rel="noopener">Belum ada key? Beli lewat WhatsApp</a>
+ <details class="ow"><summary>Login owner</summary><input class="f" id="ou" placeholder="Username" autocapitalize="none"><input class="f" id="op" type="password" placeholder="Password"><button class="btn o full" id="ob">Masuk owner</button></details>
+ <p class="mu sm" id="lm"></p></div>`;
+ const go=async(p,b)=>{try{const r=await api(p,'POST',b);localStorage.tk=r.token;await boot()}catch(e){$('#lm').textContent=e.message}};
+ $('#kb').onclick=()=>go('/api/login/key',{key:$('#kk').value});
+ $('#ob').onclick=()=>go('/api/login/owner',{user:$('#ou').value.trim(),pass:$('#op').value});
+ $('#gb').onclick=async()=>{const GA=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.GoogleAuth;
+  if(!GA)return $('#lm').textContent='Login Google hanya tersedia di aplikasi APK.';
+  try{const u=await GA.signIn();await go('/api/login/google',{id_token:u.authentication.idToken})}catch{$('#lm').textContent='Login Google dibatalkan atau gagal.'}}}
+async function boot(){if(!localStorage.tk)return loginView();
+ try{me=await api('/api/me')}catch(e){if(e.status===401){delete localStorage.tk;return loginView()}$('#app').innerHTML=`<p class="mu pad">${esc(e.message)}</p>`;return}
+ head();await route();if(me.role==='free'&&!sessionStorage.pr){sessionStorage.pr=1;promo(false)}}
+async function route(){if(!me)return;const h=location.hash,m=h.match(/^#\/t\/(\w+)/);
+ try{m?await detail(m[1]):h==='#/set'?await settings():await list()}catch(e){$('#app').innerHTML=`<p class="mu pad">${esc(e.message)}</p>`}}
+addEventListener('hashchange',route);
+const card=x=>`<a class="c" href="#/t/${x.id}">${x.thumb?`<img src="${esc(C.API+x.thumb)}" alt="" loading="lazy">`:`<div class="ph">${ico('film')}</div>`}<p class="t">${esc(x.title)}<small>@${esc(x.creator)} - ${TN[x.type]}</small></p></a>`;
+function draw(){const q=$('#q').value.toLowerCase();const l=all.filter(x=>(tab=='all'||x.type==tab)&&(x.title+' '+x.creator).toLowerCase().includes(q));
+ $('#g').innerHTML=l.length?l.map(card).join(''):'<p class="mu">Belum ada preset.</p>'}
+async function list(){all=await api('/api/templates');
+ $('#app').innerHTML=`<div class="w"><nav id="nav">${[['all','Semua'],['am','Alight Motion'],['capcut','CapCut']].map(a=>`<button data-t="${a[0]}" class="${a[0]==tab?'on':''}">${a[1]}</button>`).join('')}</nav>
+ <label class="s">${ico('search')}<input id="q" placeholder="Cari preset atau @kreator"></label><div class="g" id="g"></div></div>`;
+ $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;[...$('#nav').children].forEach(c=>c.classList.toggle('on',c===b));draw()}};$('#q').oninput=draw;draw()}
+async function detail(id){const x=await api('/api/templates/'+id);
+ const pv=x.video_id?`<iframe src="https://www.tiktok.com/embed/v2/${esc(x.video_id)}" allowfullscreen></iframe>`:(x.thumb?`<img src="${esc(C.API+x.thumb)}" style="width:100%;border-radius:12px" alt="">`:'');
+ $('#app').innerHTML=`<div class="w"><a class="bk" href="#/">${ico('back')}Kembali</a><div class="d"><div>${pv}</div><div><span class="tag">${TN[x.type]}</span><h1>${esc(x.title)}</h1><p class="mu">${esc(x.caption)}</p>
+ <div class="kv">${ico('user')}<span>Preset dari <b><a href="https://www.tiktok.com/@${encodeURIComponent(x.creator)}" target="_blank" rel="noopener">@${esc(x.creator)}</a></b>${x.creator_name?' ('+esc(x.creator_name)+')':''}</span></div>
+ <div class="kv">${ico('link')}<span>Sumber: <b><a href="${esc(x.tiktok_url)}" target="_blank" rel="noopener">Video TikTok</a></b></span></div>
+ <div class="row"><button class="btn" id="use">Pakai preset ${ico('ext')}</button></div>
+ <p class="mu sm" id="um">${me.role==='free'?'Memakai preset mengurangi 1 dari jatah harian.':''}</p></div></div></div>`;
+ $('#use').onclick=async()=>{try{const r=await api('/api/use/'+id,'POST');if(r.left!=null){me.left=r.left;head()}
+  $('#um').innerHTML=`<a class="lnk" href="${esc(r.preset_url)}" target="_blank" rel="noopener">Buka preset</a>`;window.open(r.preset_url,'_blank')}
+  catch(e){if(e.status===429){me.left=0;head();promo(true)}else $('#um').textContent=e.message}}}
+async function settings(){const o=me.role==='owner',R={free:'Akun gratis',premium:'Premium',owner:'Owner'}[me.role];
+ $('#app').innerHTML=`<div class="w"><a class="bk" href="#/">${ico('back')}Kembali</a><h1>Pengaturan</h1>
+ <div class="cd"><b>${esc(me.name)}</b><span class="mu">${R}${me.expires?' - sampai '+new Date(me.expires).toLocaleDateString('id-ID'):''}</span>
+ ${me.role==='free'?`<div class="bar2"><i style="width:${me.left/me.limit*100}%"></i></div><span class="mu sm">Sisa ${me.left} dari ${me.limit} preset hari ini. Reset setiap hari.</span>`:''}</div>
+ ${me.role==='free'?`<div class="cd gl"><h2>${ico('crown')}Join premium</h2><ul><li>${ico('ok')}Pakai preset sepuasnya tanpa batas harian</li><li>${ico('ok')}Akses semua preset</li></ul>
+ <input class="f" id="ak" placeholder="Masukkan key premium" style="margin:0"><button class="btn gold" id="ab">${ico('key')}Aktifkan key</button>
+ <a class="btn o" href="${WA}" target="_blank" rel="noopener">${ico('chat')}Belum ada key? Beli sekarang</a><p class="mu sm" id="am"></p></div>`:''}
+ ${o?`<div class="cd"><h2>Tambah preset</h2><input class="f" id="tt" placeholder="Link video TikTok (sumber preset)"><input class="f" id="pr" placeholder="Link preset (Alight Motion atau CapCut)">
+ <select class="f" id="ty"><option value="am">Alight Motion</option><option value="capcut">CapCut</option></select><input class="f" id="ti" placeholder="Judul (opsional)"><input class="f" id="cr" placeholder="Username TikTok (jika tidak terbaca otomatis)">
+ <button class="btn" id="ad">${ico('plus')}Tambah preset</button><p class="mu sm" id="om"></p></div>
+ <div class="cd"><h2>Key premium</h2><div class="row"><select class="f" id="kd" style="width:auto;margin:0"><option value="30">30 hari</option><option value="90">90 hari</option><option value="365">365 hari</option><option value="0">Permanen</option></select><button class="btn gold" id="kn">${ico('key')}Buat key</button></div><div id="kl"></div></div>
+ <div class="cd"><h2>Daftar preset</h2><div id="pl"></div></div>`:''}
+ <button class="btn o" id="lo">${ico('out')}Keluar</button><div style="height:40px"></div></div>`;
+ $('#lo').onclick=()=>{delete localStorage.tk;sessionStorage.clear();loginView()};
+ if(me.role==='free'){$('#ab').onclick=async()=>{try{me=await api('/api/key/activate','POST',{key:$('#ak').value});head();settings()}catch(e){$('#am').textContent=e.message}}}
+ if(o)owner()}
+async function owner(){
+ const ks=k=>!k.activated?'belum dipakai':(k.expires?(k.expires>Date.now()?'aktif sampai '+new Date(k.expires).toLocaleDateString('id-ID'):'habis'):'aktif permanen');
+ const refresh=async()=>{const[t,k]=await Promise.all([api('/api/templates'),api('/api/keys')]);
+  $('#pl').innerHTML=t.map(x=>`<div class="it"><span>${esc(x.title)} - @${esc(x.creator)}</span><button class="btn o" data-p="${x.id}" aria-label="Hapus">${ico('del')}</button></div>`).join('')||'<p class="mu sm">Belum ada preset.</p>';
+  $('#kl').innerHTML=k.map(x=>`<div class="it"><span><b class="k">${x.code}</b> <small class="mu">${ks(x)}</small></span><button class="btn o" data-k="${x.code}" aria-label="Hapus">${ico('del')}</button></div>`).join('')};
+ $('#ad').onclick=async()=>{$('#om').textContent='Mengambil data...';try{const j=await api('/api/templates','POST',{tiktok:$('#tt').value.trim(),preset:$('#pr').value.trim(),type:$('#ty').value,title:$('#ti').value.trim(),creator:$('#cr').value.trim()});
+  $('#om').textContent='Tersimpan: '+j.title+' (@'+j.creator+')';['tt','pr','ti','cr'].forEach(i=>$('#'+i).value='');refresh()}catch(e){$('#om').textContent=e.message}};
+ $('#kn').onclick=async()=>{await api('/api/keys','POST',{days:+$('#kd').value});refresh()};
+ $('#app').onclick=async e=>{const b=e.target.closest('button[data-p],button[data-k]');if(!b||!confirm('Hapus item ini?'))return;
+  await api(b.dataset.p?'/api/templates/'+b.dataset.p:'/api/keys/'+b.dataset.k,'DELETE');refresh()};
+ refresh()}
+boot();
+</script></body></html>
