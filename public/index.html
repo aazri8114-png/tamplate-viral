@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template Preset</title><link rel="stylesheet" href="/style.css"></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+</defs></svg>
+<header><div class="w bar"><a class="logo" href="/"><svg class="i"><use href="#film"/></svg>Template Preset</a><nav id="nav"></nav></div></header>
+<main class="w" id="app"></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=n=>`<svg class="i"><use href="#${n}"/></svg>`,TN={am:'Alight Motion',capcut:'CapCut'};
+let all=[],tab='all';
+const card=x=>`<a class="c" href="/t/${x.id}">${x.thumb?`<img src="${esc(x.thumb)}" alt="" loading="lazy">`:`<div class="ph">${ico('film')}</div>`}<p class="t">${esc(x.title)}<small>@${esc(x.creator)} - ${TN[x.type]}</small></p></a>`;
+function draw(){const q=$('#q').value.toLowerCase();
+ const l=all.filter(x=>(tab=='all'||x.type==tab)&&(x.title+' '+x.creator).toLowerCase().includes(q));
+ $('#g').innerHTML=l.length?l.map(card).join(''):'<p class="mu">Belum ada preset.</p>'}
+async function list(){
+ all=await(await fetch('/api/templates')).json();
+ $('#nav').innerHTML=[['all','Semua'],['am','Alight Motion'],['capcut','CapCut']].map(a=>`<button data-t="${a[0]}" class="${a[0]==tab?'on':''}">${a[1]}</button>`).join('');
+ $('#app').innerHTML=`<label class="s">${ico('search')}<input id="q" placeholder="Cari preset atau @kreator"></label><div class="g" id="g"></div>`;
+ $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;[...$('#nav').children].forEach(c=>c.classList.toggle('on',c===b));draw()}};
+ $('#q').oninput=draw;draw()}
+async function detail(id){
+ const r=await fetch('/api/templates/'+id);
+ if(!r.ok){$('#app').innerHTML='<p class="mu">Preset tidak ditemukan.</p>';return}
+ const x=await r.json();document.title=x.title;
+ const pv=x.video_id?`<iframe src="https://www.tiktok.com/embed/v2/${esc(x.video_id)}" allowfullscreen></iframe>`:(x.thumb?`<img src="${esc(x.thumb)}" style="width:100%;border-radius:8px" alt="">`:'');
+ $('#app').innerHTML=`<div class="d"><div>${pv}</div><div><span class="tag">${TN[x.type]}</span><h1>${esc(x.title)}</h1>
+ <p class="mu">${esc(x.caption)}</p>
+ <div class="kv">${ico('user')}<span>Preset dari <b><a href="https://www.tiktok.com/@${encodeURIComponent(x.creator)}" target="_blank" rel="noopener">@${esc(x.creator)}</a></b>${x.creator_name?' ('+esc(x.creator_name)+')':''}</span></div>
+ <div class="kv">${ico('link')}<span>Sumber: <b><a href="${esc(x.tiktok_url)}" target="_blank" rel="noopener">Video TikTok</a></b></span></div>
+ <div class="row"><a class="btn" href="${esc(x.preset_url)}" target="_blank" rel="noopener">Buka preset ${ico('ext')}</a></div></div></div>`}
+const m=location.pathname.match(/^\/t\/(\w+)/);m?detail(m[1]):list();
+</script></body></html>
