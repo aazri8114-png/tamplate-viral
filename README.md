@@ -15,3 +15,6 @@ Buka http://localhost:3000 lalu login owner. Jangan taruh password owner di file
 - Google Cloud Console: buat OAuth Client ID tipe Web dan tipe Android (package com.azri.templatepreset + SHA-1 keystore).
 - Isi Web Client ID di `capacitor.config.json` (serverClientId) dan jalankan server dengan `GOOGLE_CLIENT_ID=<web client id>`.
 - Tanpa ini, login key dan owner tetap jalan.
+
+## Sinkron otomatis
+Butuh yt-dlp di server: `pkg install python && pip install yt-dlp`. Atur interval dengan `SYNC_HOURS` (default 6, 0 = mati).
